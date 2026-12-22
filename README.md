@@ -158,11 +158,11 @@ Las 10 revisiones se deben a: 6 menores con jornada completa, 3 colonoscopías �
 
 ## Respuesta de preguntas
 
-- 1. Arquitectura elegida y modelo de priorización
+- 1. Arquitectura elegida y modelo de priorización:
 Flujo híbrido: anonimización, modelo local por similitud (TF-IDF) con ejemplos etiquetados, reglas clínicas de la guía con manejo de negaciones, puntaje de confianza y escalamiento a revisión humana. Prioricé no dejar ninguna Urgente como Regular. En las 40 etiquetadas: 8 de 8 Urgentes detectadas (regla simple: 6 de 8), accuracy 0,85 (regla simple: 0,58) y 12,5 % a revisión humana. El modelo solo es débil (0,53); el resultado viene sobre todo de las reglas. Costo: $0. Si el modelo falla, responde la regla simple, marcada como respaldo.
 
-- 2. Cómo validé los casos límite
+- 2. Cómo validé los casos límite:
 Cada caso etiquetado se evaluó sin usar su propia etiqueta. Se probaron textos vacíos, ambiguos, con negaciones y contradicciones, y lotes con datos faltantes o duplicados. En una tanda de 10 textos nuevos, 6 dieron una respuesta aceptable y 3 cuadros graves que la guía no menciona salieron como Regular: es el límite principal. Error conocido: DER-046, Preferente propuesta como Regular.
 
-- 3. Qué herramientas de IA usé y qué corregí manualmente
+- 3. Qué herramientas de IA usé y qué corregí manualmente:
 Usé Claude Code (Anthropic) en VS Code para guiar y corregir el código, y contruir su publicación en Versel. Yo definí el objetivo, las métricas, las reglas de privacidad y la política de revisión humana. Durante el trabajo pedí soporte para lotes variables y datos faltantes, y que la auditoría informara sin detener la ejecución. Edité a mano la estructura y algunos textos del notebook. El componente no usa un LLM ni envía datos a servicios externos.
